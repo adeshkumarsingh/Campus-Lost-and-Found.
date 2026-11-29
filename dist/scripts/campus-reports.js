@@ -756,7 +756,7 @@
     voiceControls.className = "agent-voice";
     const language = node("select");
     language.setAttribute("aria-label", "Voice input language");
-    for (const [name, locale] of [["Hindi", "hi-IN"], ["English", "en-IN"]]) {
+    for (const [name, locale] of [["Hindi", "hi-IN"], ["English", "en-IN"], ["Punjabi · ਪੰਜਾਬੀ", "pa-IN"], ["Tamil · தமிழ்", "ta-IN"], ["Telugu · తెలుగు", "te-IN"]]) {
       const option = node("option", name);
       option.value = locale;
       language.append(option);
@@ -767,8 +767,78 @@
     mic.className = "button secondary";
     let listening = null;
     const synthesis = window.speechSynthesis;
+    const live = node("button", "Start voice conversation");
+    live.type = "button";
+    live.className = "button secondary";
+    let session = 0;
+    let active = false;
+    let recorder = null;
+    const history = [];
+    function endConversation() {
+      if (!active) return;
+      active = false;
+      session++;
+      recorder?.abort();
+      recorder = null;
+      synthesis?.cancel();
+      live.textContent = "Start voice conversation";
+      mic.disabled = action.disabled = language.disabled = false;
+    }
+    function listenForTurn(token) {
+      if (session !== token || !panel.open) return;
+      const recognition = new Recognition();
+      recorder = recognition;
+      recognition.lang = language.value;
+      let spoken = "";
+      feedback.textContent = "Listening…";
+      recognition.onresult = event => { spoken = event.results[0][0].transcript.trim().slice(0,600); };
+      recognition.onerror = event => {
+        if (token !== session) return;
+        endConversation();
+        feedback.textContent = event.error === "not-allowed" ? "Allow microphone access to start voice conversation." : "Voice input stopped. Tap Start voice conversation to retry.";
+      };
+      recognition.onend = async () => {
+        if (session !== token) return;
+        recorder = null;
+        if (!spoken) { endConversation(); feedback.textContent = "No speech heard."; return; }
+        input.value = spoken;
+        feedback.textContent = "Thinking…";
+        try {
+          const { data, error } = await client.functions.invoke("campus-agent", {
+            body: { message: spoken, conversation: true, language: language.value, history: history.slice(-8) },
+          });
+          if (session !== token) return;
+          if (error || !data?.reply) throw new Error();
+          history.push({ role: "user", text: spoken }, { role: "model", text: data.reply });
+          if (history.length > 8) history.splice(0, 2);
+          feedback.textContent = data.reply;
+          const speech = new SpeechSynthesisUtterance(data.reply);
+          speech.lang = language.value;
+          speech.onend = () => listenForTurn(token);
+          speech.onerror = () => { if (session === token) endConversation(); };
+          synthesis.speak(speech);
+        } catch {
+          if (session !== token) return;
+          endConversation();
+          feedback.textContent = "Voice conversation is unavailable. Check the deployed campus-agent version and try again.";
+        }
+      };
+      try { recognition.start(); } catch { endConversation(); feedback.textContent = "Microphone unavailable."; }
+    }
+    live.onclick = () => {
+      if (active) { endConversation(); feedback.textContent = "Conversation ended."; return; }
+      history.length = 0;
+      synthesis.cancel();
+      active = true;
+      mic.disabled = action.disabled = language.disabled = true;
+      hear.hidden = true;
+      live.textContent = "End conversation";
+      listenForTurn(++session);
+    };
+    voiceControls.append(language);
     if (Recognition) {
-      voiceControls.append(language, mic);
+      voiceControls.append(mic);
+      if (synthesis) voiceControls.append(live);
       mic.onclick = () => {
         if (listening) { listening.stop(); return; }
         synthesis?.cancel();
@@ -785,12 +855,14 @@
         };
         recognition.onend = () => {
           listening = null;
+          live.disabled = false;
           mic.textContent = "Use microphone";
           action.disabled = false;
         };
         try {
           recognition.start();
           listening = recognition;
+          live.disabled = true;
           mic.textContent = "Stop listening";
           action.disabled = true;
           feedback.textContent = "Listening…";
@@ -810,8 +882,9 @@
       synthesis.speak(speech);
     };
     panel.addEventListener("toggle", () => {
-      if (!panel.open) { listening?.abort(); synthesis?.cancel(); }
+      if (!panel.open) { endConversation(); listening?.abort(); synthesis?.cancel(); }
     });
+    window.addEventListener("pagehide", endConversation);
     content.append(node("h2", "CampusFind AI assistant"), close, label, input, voiceControls, action, feedback, hear);
     panel.append(launcher, content);
     main.append(panel);
@@ -819,6 +892,7 @@
       if (!input.value.trim()) { input.focus(); return; }
       action.disabled = true;
       mic.disabled = true;
+      live.disabled = true;
       hear.hidden = true;
       synthesis?.cancel();
       feedback.textContent = "Reading your description…";
@@ -849,7 +923,7 @@
           feedback.textContent = "Review the details below and complete the required fields.";
         }
       } catch { feedback.textContent = "AI is unavailable. You can continue with the form below."; }
-      finally { action.disabled = false; mic.disabled = false; hear.hidden = !synthesis; }
+      finally { action.disabled = false; mic.disabled = false; live.disabled = false; hear.hidden = !synthesis; }
     };
   }
 
