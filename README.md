@@ -69,21 +69,18 @@ The features below are divided into **implemented functionality** and the **prop
 - Configure reward and semester-recognition settings.
 - Support priority handling for important-document reports.
 
-### 4. Smart AI assistant — proposed
+### 4. Smart AI assistant — implemented
 
-A multilingual AI chatbot is proposed to make CampusFind easier to use.
+CampusFind includes a multilingual AI assistant powered by a Supabase Edge Function and the Gemini API.
 
-Planned capabilities:
+Current capabilities:
+- Accepts item descriptions in supported languages and extracts structured lost-item details to help populate the report form.
+- Provides a conversational assistant with text and browser-supported voice interaction.
+- Supports English, Hindi, Punjabi, Tamil, and Telugu language options in the AI service.
+- Checks the signed-in user's student role before processing requests.
+- Limits message length and conversation history, and does not claim to search live listings, submit claims, or complete actions in chat mode.
 
-- Let students explain their problem through a conversational chat interface.
-- Support multiple languages so students can communicate in the language they are comfortable with.
-- Guide a student through creating a lost-item or found-item report.
-- Understand item descriptions and help identify relevant information.
-- Search for possible matches between a student's lost-item report and available found-item records.
-- Explain report status and guide users through the next steps.
-- Provide timely updates when a relevant report or status change is available.
-
-**Important:** AI suggestions would help users discover possible matches. They would not prove ownership or authorize an item handover. Final verification must remain with authorized staff.
+The assistant is a guidance and report-entry aid. It does not establish ownership, approve claims, or replace Security Officer verification. AI availability depends on correct Edge Function deployment, Gemini API configuration, quota, and browser speech support.
 
 ### 5. Smart item matching and notifications — proposed enhancements
 
@@ -163,8 +160,6 @@ An AI match, photo similarity, or public description must never be treated as su
 
 ## Current Implementation vs. Roadmap
 
-This table clarifies what the current codebase supports and what remains a proposal.
-
 | Area | Current project status |
 |---|---|
 | Student authentication and profiles | Implemented using configured Supabase Auth |
@@ -175,16 +170,14 @@ This table clarifies what the current codebase supports and what remains a propo
 | Dashboard, notifications, and watchlist | Implemented |
 | Finder points (100 per verified return) | Implemented |
 | Semester recognition configuration | Implemented |
-| Voucher redemption | Configurable, but must remain disabled until university approval |
-| Multilingual conversational AI chatbot | Proposed |
-| AI-based text/image matching | Proposed enhancement; do not assume it is active |
-| Real-time AI conversational assistance | Proposed |
-| Official photo/video evidence review | Proposed controlled enhancement; follow university policy |
-| Automated CCTV object tracking | Future concept; not implemented |
-| Live CCTV feed or student access to raw footage | Not provided |
-| OTP/QR handover | Proposed enhancement unless separately implemented |
-
----
+| Voucher redemption | Configurable; keep disabled until university approval |
+| Multilingual AI report assistance and conversational chat | Implemented through the campus-agent Edge Function; requires Gemini configuration |
+| Voice interaction | Implemented in supported browsers; depends on browser speech APIs |
+| AI-based automatic image matching | Not confirmed as implemented in the current repository |
+| Automated CCTV object tracking or live CCTV access | Not implemented; CCTV requests are handled manually by authorized university staff |
+| Student access to raw CCTV footage | Not provided |
+| OTP/QR handover | Roadmap item unless separately implemented |
+| Photo/video evidence upload and review | Subject to the controlled process and university policy; separate from the AI assistant |
 
 ## Official Workflow
 
@@ -347,23 +340,23 @@ It requires the PGlite dependency described by the project setup and uses fictio
 ## Limitations and Responsible Use
 
 - Not every complaint qualifies for a CCTV or special evidence review.
-- Manual CCTV review depends on authorization, camera coverage, available recordings, and retention limits.
-- The current application does not provide a live CCTV feed or automatic camera-based item tracking.
-- Proposed AI, multilingual chat, and image-matching capabilities must be developed and tested before being advertised as available.
+- CCTV review is a manual university process. CampusFind records the request and staff-entered outcome; it does not connect to cameras, ingest footage, or provide students access to recordings.
+- AI report assistance and chat depend on the deployed `campus-agent` Edge Function, Gemini API key/model configuration, quotas, and network availability.
+- Browser voice features depend on browser speech-recognition and speech-synthesis support; typed interaction remains the fallback.
+- AI-generated details and suggestions must be checked by the student. AI output is not proof of ownership and cannot authorize handover.
 - Finder points are credited for verified returns. Voucher redemption requires university approval and funding.
-- Real campus deployment requires correct campus configuration, staff authorization, privacy rules, and operational approval.
+- Real campus deployment requires correct campus configuration, staff authorization, privacy rules, production email settings, and operational approval.
 
 ## Future Roadmap
 
-The following items represent the broader CampusFind vision and are not claims about current functionality:
+Potential future enhancements, subject to development, testing, and university approval:
 
-- Multilingual AI chatbot for conversational reporting and guidance.
-- Smarter lost/found matching using descriptions and, where approved, images.
-- Timely alerts for relevant new found-item reports and status changes.
-- Controlled photo/video evidence submission and official review.
+- AI-based image matching between submitted lost and found item photos.
+- More advanced matching and relevance ranking.
 - Additional secure handover options such as OTP or QR verification.
+- Controlled photo/video evidence submission and official review, if approved by the university.
 - Further improvements to finder recognition and university-approved rewards.
-- Carefully governed CCTV-assisted search for eligible cases.
+- Carefully governed CCTV-assisted search workflows; manual university review remains the current model.
 
 ## Contributing
 
