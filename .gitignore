@@ -1,0 +1,5 @@
+dist/
+CampusFind-project.zip
+.env
+.env.*
+!.env.example
