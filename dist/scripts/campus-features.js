@@ -4,7 +4,7 @@
   if (!config || !window.supabase || sessionStorage.getItem("campusfind-demo-mode") === "yes") return;
   const client = window.campusClient ??= window.supabase.createClient(config.url, config.publishableKey);
   const status = document.querySelector("#campus-feature-status");
-  const labels = { screening: "Awaiting screening", forwarded: "Forwarded", ineligible: "Ineligible", closed: "Closed" };
+  const labels = { screening: "Awaiting manual review", forwarded: "Awaiting outcome (legacy)", ineligible: "Ineligible", closed: "Closed" };
 
   function element(tag, value, className) {
     const node = document.createElement(tag);
@@ -118,8 +118,7 @@
       note.id = noteId;
       note.rows = 3;
       note.maxLength = 600;
-      const label = element("label", row.status === "screening"
-        ? "University reference or forwarding note" : "Outcome to share with the student");
+      const label = element("label", "Manual review outcome to share with the student");
       label.htmlFor = noteId;
       const update = async (state) => {
         if (!note.value.trim()) { note.focus(); throw new Error("Enter a short note before saving."); }
@@ -127,10 +126,10 @@
         await staffReviews(list, role);
         alert("University review updated.");
       };
-      card.append(element("p", "Review footage in the university’s authorized CCTV system. Record only a brief student-facing outcome here. Keep footage, screenshots and other people’s identifying details in the university system.", "hint"));
+      card.append(element("p", "Review footage manually in the university’s own CCTV system. CampusFind does not connect to cameras, receive footage or screenshots, or forward requests to a CCTV system. Record only a brief student-facing outcome here.", "hint"));
       if (row.status === "screening") {
         controls.append(
-          action("Forward to university", () => update("forwarded"), "primary"),
+          action("Record manual review outcome", () => update("closed"), "primary"),
           action("Mark ineligible", () => update("ineligible"))
         );
       } else {
