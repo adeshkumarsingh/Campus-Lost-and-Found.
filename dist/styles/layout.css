@@ -1,18 +1,18 @@
 /* Shared CampusFind interface */
 :root {
-  color-scheme: dark;
-  --ink: #f5f1e9;
-  --muted: #bfbab2;
-  --paper: #111113;
-  --surface: #1b1b1f;
-  --inset: #151519;
-  --line: #36353b;
-  --control-line: #827b80;
-  --accent: #f1bf8e;
-  --soft: #2a2424;
-  --action: #f1bf8e;
-  --action-hover: #ffcf9e;
-  --action-text: #241710;
+  color-scheme: light;
+  --ink: #17243a;
+  --muted: #59677d;
+  --paper: #f4f7ff;
+  --surface: #ffffff;
+  --inset: #f8faff;
+  --line: #dce4f1;
+  --control-line: #aebbd0;
+  --accent: #514bd8;
+  --soft: #eef0ff;
+  --action: #514bd8;
+  --action-hover: #4039c4;
+  --action-text: #ffffff;
   --content: 73rem;
   font: 100%/1.6 "Segoe UI", system-ui, sans-serif;
 }
@@ -250,3 +250,115 @@ nav[aria-label="Login options"] { margin-bottom: .8rem; }
 .agent-window h2 { font-size: 1.15rem; margin: 0 2rem .8rem 0; }
 .agent-window textarea { display: block; width: 100%; margin: .5rem 0; }
 .agent-close { position: absolute; top: .4rem; right: .5rem; background: transparent; border: 0; color: inherit; font-size: 1.5rem; cursor: pointer; }
+
+
+/* Bright, accessible CampusFind visual refresh */
+body {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(112, 126, 255, .10), transparent 34rem),
+    radial-gradient(ellipse at 92% 12%, rgba(42, 190, 177, .09), transparent 30rem),
+    var(--paper);
+}
+.site-header {
+  background: rgba(255,255,255,.92);
+  border-bottom-color: #e3e9f4;
+  box-shadow: 0 5px 24px rgba(35,48,84,.05);
+}
+.brand { color: #202c48; }
+.brand-mark { color: #514bd8; }
+.sign-in, .sign-up, .primary {
+  background: linear-gradient(135deg, #625cf0, #4942ce);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(81,75,216,.18);
+}
+.sign-in:hover, .sign-up:hover, .primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #514bd8, #3933b8);
+  transform: translateY(-1px);
+}
+.account-actions .sign-in { box-shadow: none; }
+.secondary {
+  background: #fff;
+  border-color: #cbd5e8;
+  color: #303b58;
+}
+.secondary:hover { border-color: var(--accent); background: #f5f5ff; }
+.home-intro { position: relative; }
+.home-heading h1 { color: #17243a; }
+.home-heading h1 span { color: #514bd8; }
+.home-routes, .panel, .side-note, .home-support, .office-summary > div {
+  box-shadow: 0 10px 30px rgba(36,52,91,.055);
+}
+.home-routes {
+  background: rgba(255,255,255,.94);
+  border-color: #e0e6f3;
+}
+.route-link { border-top-color: #e7ebf4; }
+.route-icon { background: #eef0ff; color: #514bd8; }
+.home-collection { border-top-color: #dce4f1; }
+.home-steps li::marker { color: #514bd8; }
+.home-support {
+  background: linear-gradient(115deg, #fff 0%, #f1f2ff 100%);
+  border-color: #dfe3fb;
+}
+.panel { background: #fff; border-color: #e0e6f1; }
+.side-note { background: #f0f3ff; border-color: #dce3fb; }
+.notice { background: #f0f2ff; color: #28345a; }
+input, textarea, select {
+  background: #fff;
+  border-color: #b9c5d8;
+  color: #17243a;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #514bd8;
+  box-shadow: 0 0 0 3px rgba(81,75,216,.12);
+  outline: none;
+}
+input::placeholder, textarea::placeholder { color: #7b879b; }
+.access-layout { box-shadow: 0 18px 50px rgba(36,52,91,.09); border-color: #dce4f1; }
+.access-guide {
+  background: linear-gradient(145deg, #e8eaff 0%, #f2f8ff 60%, #e4f8f5 100%);
+  color: #202c48;
+}
+.access-guide h2 { color: #202c48; }
+.access-guide p, .access-roles dd { color: #59677d; }
+.office-heading {
+  background: linear-gradient(115deg, #e8eaff 0%, #f3f7ff 58%, #e4f8f5 100%);
+  border-color: #dce4f1;
+  color: #202c48;
+  box-shadow: 0 12px 30px rgba(36,52,91,.06);
+}
+.office-heading p { color: #59677d; }
+.office-summary > div { background: #fff; border-color: #e0e6f1; }
+.office-summary dd { color: #514bd8; }
+.office-nav ul { border-bottom-color: #dce4f1; }
+.record { background: #f8faff; border: 1px solid #e4eaf4; border-radius: .6rem; }
+.profile-toggle, .profile-panel {
+  background: #fff;
+  border-color: #dce4f1;
+  color: #17243a;
+}
+.profile-panel { box-shadow: 0 12px 30px rgba(31,45,78,.14); }
+.profile-panel > a, .profile-panel > button { color: #26334d; }
+.profile-panel > a:hover, .profile-panel > button:hover,
+.profile-panel > a[aria-current="page"] { background: #eef0ff; color: #4039c4; }
+.site-footer { background: #edf2fb; border-top-color: #dce4f1; }
+.site-footer .brand { color: #202c48; }
+.agent-widget summary > span:last-child {
+  background: #514bd8;
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(81,75,216,.28);
+}
+.agent-window {
+  background: #fff;
+  color: #17243a;
+  border: 1px solid #dce4f1;
+  border-radius: 1rem;
+  box-shadow: 0 18px 48px rgba(31,45,78,.2);
+}
+.agent-window p, .agent-window label { color: #59677d; }
+.agent-close { color: #26334d; }
+.button, .sign-in, .sign-up, .route-link, .profile-toggle { transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+:focus-visible { outline-color: #514bd8; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
