@@ -94,6 +94,8 @@ async function run() {
     await report(finder,found,"found",foundPhoto);
     const foundNumber = await scalar(finder,"select report_number from public.campus_report_numbers(array[$1::uuid])",[found]);
     assert.match(String(foundNumber),/^\d{6}$/);
+    assert.equal(await scalar(guard,"select report_number from public.campus_report_numbers(array[$1::uuid])",[found]),foundNumber);
+    assert.equal((await query(other,"select * from public.campus_report_numbers(array[$1::uuid])",[found])).length,0);
     assert.notEqual(foundNumber,lostNumber);
     assert.equal(await scalar(owner,"select public.campus_found_report_by_number($1)",[foundNumber]),null);
     assert.equal((await query(owner,"select * from storage.objects where name=$1",[foundPhoto])).length,0);

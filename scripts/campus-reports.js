@@ -133,12 +133,20 @@
       if (file && isDocument(data.category) && data.photo_redacted !== "yes") {
         throw new Error("Confirm that the private document details are covered.");
       }
-      const id = crypto.randomUUID();
+      const digest = async (bytes) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join("");
+      const signature = await digest(new TextEncoder().encode(JSON.stringify({
+        ...data, photo: file ? await digest(await file.arrayBuffer()) : null,
+      })));
+      const retryKey = ["campusfind-pending", user.id, account.campus, page, signature].join(":");
+      const pending = sessionStorage.getItem(retryKey);
+      const id = pending || crypto.randomUUID();
+      sessionStorage.setItem(retryKey, id);
+      const alreadySaved = pending && (await reportNumbers([{ id }])).has(id);
       let uploaded = null;
-      if (file) {
+      if (file && !alreadySaved) {
         const path = account.campus + "/" + user.id + "/" + id;
         const { error } = await client.storage.from(bucket).upload(path, file, { contentType: file.type });
-        if (error) throw error;
+        if (error && !(pending && (error.statusCode == 409 || error.error === "Duplicate" || /already exists/i.test(error.message)))) throw error;
         uploaded = path;
       }
       try {
@@ -149,15 +157,18 @@
           item_color: data.color, item_time: data["item-time"] || null,
           uploaded_photo: uploaded, redacted: data.photo_redacted === "yes",
         };
-        if (staffReport) {
+        if (!alreadySaved && staffReport) {
           await rpc("campus_staff_file_found", { ...payload, finder_registration: data["finder-registration"] });
-        } else {
+        } else if (!alreadySaved) {
           await rpc("campus_create_report", { ...payload, report_kind: isLost ? "lost" : "found" });
         }
       } catch (error) {
-        if (uploaded) await client.storage.from(bucket).remove([uploaded]);
-        throw error;
+        if (error.code !== "23505" || !(await reportNumbers([{ id }])).has(id)) {
+          if (uploaded && error.code) await client.storage.from(bucket).remove([uploaded]);
+          throw error;
+        }
       }
+      sessionStorage.removeItem(retryKey);
       if (account.account_role === "student") {
         const nextStep = isLost ? null : "Drop the item off promptly, or arrange collection from Found Reports below.";
         openDashboardAfterSave("report", id, nextStep);
@@ -165,7 +176,8 @@
       }
       form.reset();
       form.querySelector("#item-category").dispatchEvent(new Event("change"));
-      notice("Report submitted to " + account.campus_name + ". Report ID: " + id);
+      const number = (await reportNumbers([{ id }]).catch(() => new Map())).get(id);
+      notice("Report submitted to " + account.campus_name + (number ? ". Report ID: " + number : "."));
       const link = node("a", "Open Security Office");
       link.href = "staff.html";
       status.append(document.createTextNode(" "), link);
@@ -446,7 +458,8 @@
     }
     sessionStorage.removeItem("campusfind-dashboard-saved");
     if (saved?.id && ["report", "claim"].includes(saved.type)) {
-      const receipt = node("p", (saved.type === "report" ? "Report" : "Claim") + " saved. Reference: " + saved.id + (saved.nextStep ? ". " + saved.nextStep : ""));
+      const number = saved.type === "report" ? (await reportNumbers([saved]).catch(() => new Map())).get(saved.id) : saved.id;
+      const receipt = node("p", (saved.type === "report" ? "Report" : "Claim") + " saved." + (number ? " Reference: " + number : "") + (saved.nextStep ? ". " + saved.nextStep : ""));
       receipt.className = "notice";
       receipt.setAttribute("role", "status");
       message.after(receipt);
@@ -462,7 +475,8 @@
     function renderRows(list, rows, empty) {
       list.replaceChildren();
       for (const row of rows) {
-        const card = details(list, row.title, reportStatus(row) + " · " + row.id);
+        const reference = row.kind ? numbers.get(row.id) : row.id;
+        const card = details(list, row.title, reportStatus(row) + (reference ? " · " + reference : ""));
         if (row.kind === "found" && row.status === "awaiting_deposit") {
           const handoff = handoffs.get(row.id);
           if (handoff) addFoundHandoff(card, handoff);
@@ -501,6 +515,7 @@
       rpc("campus_my_reports"), rpc("campus_my_claims"), rpc("campus_my_found_handoffs"),
     ]);
     const handoffs = new Map(handoffResult.status === "fulfilled" ? handoffResult.value.map((row) => [row.id, row]) : []);
+    const numbers = await reportNumbers(reportResult.value || []).catch(() => new Map());
     for (const [kind, list, empty] of reportLists) {
       if (reportResult.status === "fulfilled") renderRows(list, reportResult.value.filter((row) => row.kind === kind), empty);
       else list.replaceChildren(node("p", reportResult.reason?.message || "Could not load reports."));
@@ -542,12 +557,13 @@
       found.replaceChildren(node("p", "Loading found reports…"));
     }
 
+    let numbers = new Map();
     const show = (target, rows, empty) => {
       updateList(target, rows, empty, (list, row) => {
         const priority = isDocument(row.category) && row.status !== "returned";
         const meta = [priority ? "Priority document" : null, row.category, row.location, row.incident_date, reportStatus(row)].filter(Boolean);
         const card = details(list, row.title, meta.join(" · "));
-        card.append(node("p", "Report ID: " + row.id));
+        if (numbers.has(row.id)) card.append(node("p", "Report ID: " + numbers.get(row.id)));
         if (row.status === "awaiting_deposit" && account.account_role === "security_official") {
           const link = node("a", "Open Deposit Intake");
           link.href = "#deposit-intake";
@@ -558,6 +574,7 @@
 
     try {
       const rows = await rpc("campus_staff_reports");
+      numbers = await reportNumbers(rows);
       scope.textContent = account.campus_name;
       found.parentElement.querySelector(".staff-partial-results")?.remove();
       show(lost, rows.filter((row) => row.kind === "lost"), "No lost reports for this university.");

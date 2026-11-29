@@ -65,10 +65,19 @@
       const values = Object.fromEntries(new FormData(form));
       button.disabled = true;
       try {
+        let reference = values.reference.trim();
+        if (/^\d{6}$/.test(reference)) {
+          const own = (await rpc("campus_my_reports")).filter(row => row.kind === "lost");
+          const numbers = own.length ? await rpc("campus_report_numbers", { report_ids: own.map(row => row.id) }) : [];
+          reference = numbers.find(row => String(row.report_number) === reference)?.id;
+          if (!reference) throw new Error("Enter the six-digit number of one of your own lost reports.");
+        } else if (reference && !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(reference)) {
+          throw new Error("Enter your six-digit Lost Report ID.");
+        }
         const id = await rpc("campus_submit_review", {
           item_name: values.item, incident_type: values.incident, incident_location: values.location,
           occurred_on: values.date, occurred_at: values.time, incident_details: values.details,
-          review_reason: values.reason, linked_report: values.reference.trim() || null, declared: values.confirmed === "yes",
+          review_reason: values.reason, linked_report: reference || null, declared: values.confirmed === "yes",
         });
         sessionStorage.setItem("campusfind-review-receipt", id);
         location.assign("dashboard.html#student-university-review");
@@ -88,6 +97,9 @@
 
   async function staffReviews(list, role) {
     const rows = await rpc("campus_staff_reviews");
+    const linkedIds = rows.map(row => row.lost_report).filter(Boolean);
+    const references = linkedIds.length ? await rpc("campus_report_numbers", { report_ids: linkedIds }) : [];
+    const numbers = new Map(references.map(row => [row.id, row.report_number]));
     list.replaceChildren();
     if (!rows.length) list.append(element("p", "No review requests for this university."));
     for (const row of rows) {
@@ -95,7 +107,7 @@
       card.append(element("p", "Reference: " + row.id),
         element("p", [row.location, row.incident_date, row.time_window].join(" · ")),
         element("p", row.details), element("p", "Why review is requested: " + row.reason));
-      if (row.lost_report) card.append(element("p", "Lost report: " + row.lost_report));
+      if (numbers.has(row.lost_report)) card.append(element("p", "Lost Report ID: " + numbers.get(row.lost_report)));
       if (row.university_reference) card.append(element("p", "University reference: " + row.university_reference));
       if (row.student_update) card.append(element("p", "Student update: " + row.student_update));
       if (role !== "security_official" || !["screening","forwarded"].includes(row.status)) continue;
