@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Admin and authorized Security Office login for CampusFind.">
+  <title>Official Login | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/auth.js" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container portal-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <div class="portal-account"><a class="button secondary" href="login.html">Student Sign In</a></div>
+    </div>
+  </header>
+
+  <main class="container portal-main" id="main" tabindex="-1">
+    <div class="access-layout">
+      <aside class="access-guide" aria-labelledby="access-title">
+        <p class="eyebrow">University workspace</p>
+        <h2 id="access-title">CampusFind for staff</h2>
+        <dl class="access-roles">
+          <dt>Main Admin</dt>
+          <dd>Manage website settings, staff access, campus activity and rewards.</dd>
+          <dt>Security Officer</dt>
+          <dd>Handle deposits, finder callbacks, ownership checks, handovers and CCTV review requests.</dd>
+        </dl>
+        <a href="staff.html">View Security Office workspace</a>
+      </aside>
+
+      <section class="panel access-panel" aria-labelledby="official-title">
+        <h1 id="official-title">Official Sign In</h1>
+        <p>Main Admins and Security Officers can use their assigned account email, including Gmail.</p>
+        <form aria-labelledby="official-title" method="post">
+          <fieldset disabled>
+            <legend class="visually-hidden">Staff credentials</legend>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" required autocomplete="username">
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" required autocomplete="current-password">
+            </div>
+            <button class="button primary" type="submit" disabled>Sign In</button>
+          </fieldset>
+        </form>
+      <p class="hint"><a href="reset-password.html">Forgot password?</a></p>
+        <p class="hint">Your assigned staff role determines your workspace.</p>
+        <section class="access-demo" id="official-demo" aria-labelledby="demo-title" hidden>
+          <h2 id="demo-title">Try a demo role</h2>
+          <p class="hint">Opens a sample workspace on this device.</p>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

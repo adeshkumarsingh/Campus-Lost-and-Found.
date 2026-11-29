@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare a found item report for CampusFind.">
+  <title>Report a found item | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/campus-reports.js" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="index.html">Home</a></li><li><a href="search.html">Search items</a></li><li><a href="report-lost.html">Report lost</a></li><li><a href="report-found.html" aria-current="page">Report found</a></li><li><a href="lost-listings.html">Lost Listings</a></li><li><a href="cctv-review.html">CCTV Review</a></li></ul>
+      </nav>
+      <div class="account-actions">
+        <a class="sign-in" href="login.html">Sign In</a>
+        <a class="sign-up" href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+
+    <header class="page-intro">
+  <p class="eyebrow">Item reports</p>
+  <h1>Report a found item</h1>
+  <p class="lede">Report what you found. Please hand it in at the Security Office as soon as possible.</p>
+</header>
+    <div class="content-grid">
+      <div class="panel">
+        <p class="notice">This form will accept submissions once accounts and storage are connected. Use sample details in this preview.</p>
+        <form aria-label="Found item report" method="post" enctype="multipart/form-data">
+          <div class="field" id="staff-finder-field" hidden>
+            <label for="staff-finder-registration">Finder’s verified registration number</label>
+            <input id="staff-finder-registration" name="finder-registration" type="text" maxlength="40" disabled aria-describedby="staff-finder-help">
+            <p class="hint" id="staff-finder-help">Check the finder’s college ID before filing the report on their behalf.</p>
+          </div>
+          <fieldset>
+            <legend>Item details</legend>
+            <div class="fields">
+              <div class="field"><label for="item-name">Item name (required)</label><input id="item-name" name="item-name" type="text" required maxlength="100"></div>
+              <div class="field"><label for="item-category">Category (required)</label><select id="item-category" name="category" required><option value="">Choose a category</option><option>Electronics</option><option>Documents</option><option>ID cards</option><option>Bags</option><option>Books</option><option>Accessories</option><option>Clothing</option><option>Keys</option><option>Other</option></select></div>
+              <div class="field"><label for="location">Found location (required)</label><input id="location" name="location" type="text" required maxlength="150"></div>
+              <div class="field"><label for="color">Color</label><input id="color" name="color" type="text" maxlength="60"></div>
+              <div class="field"><label for="item-date">Date found (required)</label><input id="item-date" name="item-date" type="date" required aria-describedby="incident-date-help"><p class="hint" id="incident-date-help">Choose today or an earlier date.</p></div>
+              <div class="field"><label for="item-time">Approximate time</label><input id="item-time" name="item-time" type="time"></div>
+              <div class="field wide"><label for="description">Public description (required)</label><textarea id="description" name="description" rows="4" required maxlength="600" aria-describedby="description-help"></textarea><p class="hint" id="description-help">Describe the item without giving away details someone could use to claim it.</p></div>
+              <div class="field wide"><label for="photo">Item photo</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help"><p class="hint" id="photo-help">JPEG, PNG or WebP. For documents and ID cards, only the name and registration number may remain visible. Cover the face and all other sensitive details.</p></div>
+              <div class="field wide notice" id="document-privacy" hidden>
+                <p id="document-privacy-help">Only the name and registration number may remain visible on a document photo. Cover the face, address, signature, other document numbers, QR codes, barcodes and any other sensitive details. Use a generic item name such as “College ID”.</p>
+                <label class="checkbox-label" for="photo-redacted">
+                  <input id="photo-redacted" name="photo_redacted" type="checkbox" value="yes" aria-describedby="document-privacy-help" disabled>
+                  I have covered the face and all sensitive details except the name and registration number.
+                </label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="private-section">
+            <legend>Private ownership details</legend>
+            <label for="ownership-detail">Identifying clue (required)</label><textarea id="ownership-detail" name="ownership-detail" rows="4" required maxlength="600" aria-describedby="clue-help"></textarea>
+            <p class="hint" id="clue-help">Use a hidden mark, sticker or another detail the owner would know. Never include passwords, PINs or full ID numbers.</p>
+          </fieldset>
+          <button class="button primary" type="submit" disabled>Submit found report</button>
+        </form>
+      </div>
+      <aside class="side-note">
+        <h2>Depositing the item</h2>
+        <p>Once your report is saved, open Found Reports in your dashboard to arrange collection with Security. The item becomes searchable after staff confirm the deposit.</p>
+        <a href="index.html#handover">How collection works</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

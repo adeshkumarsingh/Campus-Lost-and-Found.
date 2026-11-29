@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Update the mobile number linked to your CampusFind account.">
+  <title>Change Mobile Number | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+  <script src="scripts/profile-mobile.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container portal-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <div class="portal-account"><a class="button secondary" href="login.html">Sign In</a></div>
+    </div>
+  </header>
+  <main class="container portal-main" id="main" tabindex="-1">
+    <header class="page-intro">
+      <p class="eyebrow">Account profile</p>
+      <h1>Change Mobile Number</h1>
+      <p class="lede" id="profile-email"></p>
+    </header>
+    <section class="panel narrow" aria-label="Mobile number settings">
+      <p class="notice" id="mobile-status" role="status">Sign in to edit your mobile number.</p>
+      <form method="post" aria-label="Change mobile number">
+        <fieldset id="mobile-controls" disabled>
+          <legend class="visually-hidden">Mobile number</legend>
+          <div class="field">
+            <label for="mobile">Mobile number</label>
+            <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required aria-describedby="mobile-help">
+            <p class="hint" id="mobile-help">Enter 10 to 15 digits, including a country code if needed.</p>
+          </div>
+          <div class="actions">
+            <button class="button primary" id="save-mobile" type="submit">Save Mobile Number</button>
+            <a class="button secondary" id="mobile-dashboard" href="index.html" hidden>Back to dashboard</a>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

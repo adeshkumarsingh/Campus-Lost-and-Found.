@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Staff workspace for item deposits, ownership reviews, and handovers.">
+  <title>Security Office | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/auth.js" defer></script>
+  <script src="scripts/campus-reports.js?v=office-actions-1" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+  <script src="scripts/campus-features.js?v=manual-review-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container portal-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <div class="portal-account"><a class="button secondary" href="index.html">Back to CampusFind</a></div>
+    </div>
+  </header>
+
+  <main class="container portal-main" id="main" tabindex="-1">
+    <p class="notice" id="campus-feature-status" role="status" hidden></p>
+    <header class="office-heading">
+      <div>
+        <p class="eyebrow">University workspace</p>
+        <h1 id="staff-workspace-title">Official Workspace</h1>
+        <p class="lede" id="staff-workspace-description">Sign in to open the workspace for your assigned role.</p>
+      </div>
+      <a class="button primary" id="office-sign-in" href="admin-login.html">Official Sign In</a>
+    </header>
+
+    <p class="notice" id="office-notice">Sign in with your official account to manage your university’s queues.</p>
+
+    <section class="dashboard-claims" id="office-needs-action" aria-labelledby="office-action-title" data-staff-role="security_official" hidden>
+      <h2 id="office-action-title">Needs Action</h2>
+      <dl class="office-summary office-action-counts" id="office-summary" aria-label="Security queues" hidden>
+        <div><dt>Finder callbacks</dt><dd id="callback-count">—</dd><a href="#deposit-intake">Open deposits</a></div>
+        <div><dt>Awaiting deposit</dt><dd id="deposit-count">—</dd><a href="#deposit-intake">Open intake</a></div>
+        <div><dt>Claims under review</dt><dd id="claim-count">—</dd><a href="#claim-review">Review claims</a></div>
+        <div><dt>Ready for pickup</dt><dd id="pickup-count">—</dd><a href="#handover-queue">Open handovers</a></div>
+      </dl>
+    </section>
+
+    <nav class="office-nav" aria-label="Office queues">
+      <ul>
+        <li><a href="#office-reports">Lost &amp; Found Reports</a></li>
+        <li data-staff-role="security_official" hidden><a href="#deposit-intake">Deposit intake</a></li>
+        <li data-staff-role="security_official" hidden><a href="#claim-review">Claim review</a></li>
+        <li data-staff-role="security_official" hidden><a href="#handover-queue">Handover</a></li>
+        <li data-staff-role="security_official" hidden><a href="#university-requests">CCTV Review</a></li>
+        <li data-staff-role="main_admin" hidden><a href="#campus-admin-controls">Campus administration</a></li>
+      </ul>
+    </nav>
+
+    <section id="office-reports" aria-labelledby="office-reports-title" hidden>
+      <h2 id="office-reports-title">Lost &amp; Found Reports</h2>
+      <p class="hint" id="office-report-scope"></p>
+      <p class="hint" id="office-refresh-status" hidden></p>
+      <div class="tile-grid dashboard-grid">
+        <section class="panel" aria-labelledby="office-lost-title">
+          <h3 id="office-lost-title">Lost Reports</h3>
+          <div class="record-grid" id="office-lost-reports" aria-live="polite"></div>
+        </section>
+        <section class="panel" aria-labelledby="office-found-title">
+          <h3 id="office-found-title">Found Reports</h3>
+          <div class="record-grid" id="office-found-reports" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel dashboard-claims" id="staff-notification-section" aria-labelledby="staff-notification-title" hidden>
+      <h2 id="staff-notification-title">Staff notifications</h2>
+      <div class="record-grid" id="staff-notifications-list"></div>
+    </section>
+
+    <section id="campus-admin-controls" class="dashboard-claims" aria-labelledby="campus-admin-title" hidden>
+      <h2 id="campus-admin-title">Campus administration</h2>
+      <div class="tile-grid">
+        <section class="panel" aria-labelledby="campus-stats-title">
+          <h3 id="campus-stats-title">Campus activity</h3>
+          <div id="campus-stats-list"></div>
+        </section>
+        <section class="panel" aria-labelledby="campus-staff-title">
+          <h3 id="campus-staff-title">Staff access</h3>
+          <p class="hint">Assign a confirmed account as a Security Officer for this campus.</p>
+          <form id="campus-staff-form" method="post" aria-labelledby="campus-staff-title">
+            <div class="field"><label for="campus-staff-email">Staff email</label><input id="campus-staff-email" name="email" type="email" required></div>
+            <button class="button secondary" type="submit" disabled>Assign Security Officer</button>
+          </form>
+          <div id="campus-staff-list" class="record-grid"></div>
+        </section>
+        <section class="panel" aria-labelledby="campus-settings-title">
+          <h3 id="campus-settings-title">Security contact and rewards</h3>
+          <form id="campus-settings-form" method="post" aria-labelledby="campus-settings-title">
+            <div class="field"><label for="campus-security-phone">Official Security Office phone</label><input id="campus-security-phone" name="phone" type="tel" maxlength="40"></div>
+            <label class="checkbox-label" for="campus-vouchers"><input id="campus-vouchers" name="vouchers" type="checkbox">University has approved ₹50 vouchers and their funding.</label>
+            <button class="button secondary" type="submit" disabled>Save Campus Settings</button>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="semester-settings-title">
+          <h3 id="semester-settings-title">Reward semester</h3>
+          <form id="campus-semester-form" method="post" aria-labelledby="semester-settings-title">
+            <div class="field"><label for="semester-name">Semester name</label><input id="semester-name" name="name" maxlength="80" required></div>
+            <div class="fields">
+              <div class="field"><label for="semester-start">Starts</label><input id="semester-start" name="starts" type="date" required></div>
+              <div class="field"><label for="semester-end">Ends</label><input id="semester-end" name="ends" type="date" required></div>
+            </div>
+            <label class="checkbox-label" for="semester-certificates"><input id="semester-certificates" name="certificates" type="checkbox">University has approved semester certificates.</label>
+            <button class="button secondary" type="submit" disabled>Save Semester</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <div class="office-queues">
+      <section class="panel" id="deposit-intake" data-staff-role="security_official" hidden aria-labelledby="deposit-title">
+        <h2 id="deposit-title">Deposit intake</h2>
+        <p>Confirm custody after receiving the item. Staff can also file a report using the finder’s verified registration number.</p>
+      </section>
+      <section class="panel" id="claim-review" data-staff-role="security_official" hidden aria-labelledby="review-title">
+        <h2 id="review-title">Claim review</h2>
+        <p>Check the claimant’s proof in person and record the decision.</p>
+      </section>
+      <section class="panel" id="handover-queue" data-staff-role="security_official" hidden aria-labelledby="handover-title">
+        <h2 id="handover-title">Handover</h2>
+        <p>Record collection after the verified owner receives the item.</p>
+      </section>
+      <section class="panel" id="university-requests" data-staff-role="security_official" hidden aria-labelledby="university-title">
+        <h2 id="university-title">CCTV Review</h2>
+        <p>Review eligible cases manually in the university’s CCTV system and record the student-facing outcome.</p>
+        <div class="record-grid" id="staff-review-list"></div>
+      </section>
+      <section class="panel" id="staff-voucher-section" aria-labelledby="staff-voucher-title" hidden>
+        <h2 id="staff-voucher-title">Campus voucher counter</h2>
+        <p>Mark an approved campus voucher used after accepting it at the counter.</p>
+        <form id="staff-voucher-form" aria-labelledby="staff-voucher-title" method="post">
+          <div class="field">
+            <label for="staff-voucher-code">Voucher code</label>
+            <input id="staff-voucher-code" name="code" type="text" autocomplete="off" spellcheck="false" maxlength="16" required>
+          </div>
+          <button class="button secondary" type="submit" disabled>Mark Voucher Used</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Student login for CampusFind.">
+  <title>Student Login | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/auth.js" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="index.html">Home</a></li><li><a href="search.html">Search items</a></li><li><a href="report-lost.html">Report lost</a></li><li><a href="report-found.html">Report found</a></li><li><a href="lost-listings.html">Lost Listings</a></li><li><a href="cctv-review.html">CCTV Review</a></li></ul>
+      </nav>
+      <div class="account-actions">
+        <a class="sign-in" href="login.html" aria-current="page">Sign In</a>
+        <a class="sign-up" href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+
+    <header class="page-intro">
+      <p class="eyebrow">CampusFind account</p>
+      <h1>Student Login</h1>
+      <p class="lede">Use any one of your registered IDs and the password you created at sign-up.</p>
+    </header>
+    <nav aria-label="Login options">
+      <ul><li><a href="login.html" aria-current="page">Student Login</a></li><li><a href="admin-login.html">Official Login</a></li></ul>
+    </nav>
+    <section class="panel narrow" aria-label="Student access">
+      <p class="notice">Sign in using the details linked to your CampusFind account.</p>
+      <form aria-label="Student login" method="post">
+        <div class="field">
+          <label for="identifier">University email, mobile number or registration number (required)</label>
+          <input id="identifier" name="identifier" type="text" required autocomplete="username" spellcheck="false" aria-describedby="identifier-help">
+          <p class="hint" id="identifier-help">Enter any one of the three details you used to create your account.</p>
+        </div>
+        <div class="field"><label for="password">Password (required)</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
+        <button class="button primary" type="submit" disabled>Sign in</button>
+      </form>
+      <p class="hint"><a href="reset-password.html">Forgot password?</a></p>
+      <p class="hint">New to CampusFind? <a href="signup.html">Sign up as a student</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

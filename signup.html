@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a CampusFind student account.">
+  <title>Student Sign Up | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/auth.js" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="index.html">Home</a></li><li><a href="search.html">Search items</a></li><li><a href="report-lost.html">Report lost</a></li><li><a href="report-found.html">Report found</a></li><li><a href="lost-listings.html">Lost Listings</a></li><li><a href="cctv-review.html">CCTV Review</a></li></ul>
+      </nav>
+      <div class="account-actions">
+        <a class="sign-in" href="login.html">Sign In</a>
+        <a class="sign-up" href="signup.html" aria-current="page">Sign Up</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+
+    <header class="page-intro">
+      <p class="eyebrow">CampusFind account</p>
+      <h1>Student Sign Up</h1>
+      <p class="lede">Create an account to report items, submit claims and track their status.</p>
+    </header>
+    <section class="panel narrow" aria-label="Student registration">
+      <p class="notice">Use your university email to create and confirm your student account.</p>
+      <form aria-label="Student sign up" method="post">
+        <fieldset disabled>
+          <legend>Student account details</legend>
+          <div class="field"><label for="email">University email (required)</label><input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-help"><p class="hint" id="email-help">Enter the email address issued by your university.</p></div>
+          <div class="field"><label for="mobile">Mobile number (required)</label><input id="mobile" name="mobile" type="tel" required autocomplete="tel"></div>
+          <div class="field"><label for="registration-number">Registration number (required)</label><input id="registration-number" name="registration_number" type="text" required spellcheck="false"></div>
+          <div class="field"><label for="password">Password (required)</label><input id="password" name="password" type="password" required autocomplete="new-password"></div>
+          <button class="button primary" type="submit" disabled>Create student account</button>
+        </fieldset>
+      </form>
+      <p class="hint">Already have an account? <a href="login.html">Sign in</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

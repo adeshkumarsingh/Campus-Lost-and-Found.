@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request university review of a high-value or essential campus item that was lost or may have been stolen.">
+  <title>CCTV Review Request | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+  <script src="scripts/campus-features.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="index.html">Home</a></li><li><a href="search.html">Search items</a></li><li><a href="report-lost.html">Report lost</a></li><li><a href="report-found.html">Report found</a></li><li><a href="lost-listings.html">Lost Listings</a></li><li><a href="cctv-review.html" aria-current="page">CCTV Review</a></li></ul>
+      </nav>
+      <div class="account-actions">
+        <a class="sign-in" href="login.html">Sign In</a>
+        <a class="sign-up" href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+    <p class="notice" id="campus-feature-status" role="status" hidden></p>
+
+    <header class="page-intro">
+      <p class="eyebrow">University review</p>
+      <h1>CCTV Review Request</h1>
+      <p class="lede">Request university review for a high-value or essential item that was lost or may have been stolen on campus.</p>
+    </header>
+    <div class="content-grid">
+      <section class="panel" aria-labelledby="incident-title">
+        <h2 id="incident-title">Incident details</h2>
+        <form aria-labelledby="incident-title" method="post">
+          <div class="fields">
+            <div class="field"><label for="review-item">Item name (required)</label><input id="review-item" name="item" required maxlength="100"></div>
+            <div class="field"><label for="review-type">Incident type (required)</label><select id="review-type" name="incident" required><option value="">Choose a type</option><option>Lost item</option><option>Suspected theft</option></select></div>
+            <div class="field wide"><label for="review-location">Where did it happen? (required)</label><input id="review-location" name="location" required maxlength="150" placeholder="Building, floor and room or nearby landmark"></div>
+            <div class="field"><label for="review-date">Date (required)</label><input id="review-date" name="date" type="date" required></div>
+            <div class="field"><label for="review-time">Approximate time or time window (required)</label><input id="review-time" name="time" required maxlength="80" placeholder="Example: between 2:00 and 2:30 PM"></div>
+            <div class="field wide"><label for="review-details">What happened? (required)</label><textarea id="review-details" name="details" rows="5" required maxlength="1200" aria-describedby="review-details-help"></textarea><p class="hint" id="review-details-help">Describe when you last saw the item and how you discovered it was missing. Say when a detail is uncertain.</p></div>
+            <div class="field wide"><label for="review-reason">Why is university review needed? (required)</label><textarea id="review-reason" name="reason" rows="3" required maxlength="600" placeholder="Explain the value or importance of the missing item."></textarea></div>
+            <div class="field wide"><label for="review-reference">Existing lost report ID (optional)</label><input id="review-reference" name="reference" maxlength="40"></div>
+          </div>
+          <div class="notice" id="review-warning">
+            <p class="review-warning-title" role="heading" aria-level="3">Warning about false requests</p>
+            <p id="review-warning-text">If you knowingly submit false or misleading information, the university may take disciplinary action or impose a penalty under its applicable policies.</p>
+            <label class="checkbox-label" for="review-confirm"><input id="review-confirm" name="confirmed" type="checkbox" value="yes" required aria-describedby="review-warning-text"> I confirm that the information is accurate to the best of my knowledge.</label>
+          </div>
+          <button class="button primary" type="submit" disabled>Submit review request</button>
+        </form>
+      </section>
+      <aside class="side-note" aria-labelledby="review-process-title">
+        <h2 id="review-process-title">What happens next</h2>
+        <p>An authorized Security Officer reviews available footage manually through the university’s CCTV system. CampusFind shows your request status and a brief outcome. Footage and screenshots stay with the university.</p>
+        <p class="hint">Your request is visible to authorized staff for your university.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

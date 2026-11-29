@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Report lost or found belongings and learn how to collect items from the campus Security Office.">
+  <title>Campus lost and found | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="search.html">Search items</a></li><li><a href="report-lost.html">Report lost</a></li><li><a href="report-found.html">Report found</a></li><li><a href="lost-listings.html">Lost Listings</a></li><li><a href="cctv-review.html">CCTV Review</a></li></ul>
+      </nav>
+      <div class="account-actions">
+        <a class="sign-in" href="login.html">Sign In</a>
+        <a class="sign-up" href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+
+    <section class="home-intro" aria-labelledby="home-title">
+      <div class="home-heading">
+        <p class="eyebrow">Campus lost &amp; found</p>
+        <h1 id="home-title">Find what<br>you left behind<span>.</span></h1>
+        <p class="lede">Browse belongings handed in to the Security Office, or start a report for something you lost or found on campus.</p>
+        <div class="actions">
+          <a class="button primary" href="search.html">Search found items</a>
+          <a class="button secondary" href="lost-listings.html">Browse lost listings</a>
+        </div>
+      </div>
+
+      <section class="home-routes" aria-labelledby="routes-title">
+        <h2 id="routes-title">Start a report</h2>
+        <a class="route-link" href="report-lost.html">
+          <span class="route-icon route-search" aria-hidden="true"></span>
+          <span><strong>Report a lost item</strong><small>Record what went missing and where you last saw it.</small></span>
+        </a>
+        <a class="route-link" href="report-found.html">
+          <span class="route-icon route-add" aria-hidden="true"></span>
+          <span><strong>Report a found item</strong><small>Hand it in promptly or ask Security Staff to arrange collection.</small></span>
+        </a>
+        <a class="route-link" href="cctv-review.html">
+          <span class="route-icon route-review" aria-hidden="true"></span>
+          <span><strong>Request CCTV review</strong><small>For essential or high-value items that went missing.</small></span>
+        </a>
+      </section>
+    </section>
+
+    <section class="home-collection" id="handover" aria-labelledby="handover-title">
+      <div class="home-section-heading">
+        <h2 id="handover-title">From search to collection</h2>
+        <p>All pickups take place at the campus Security Office.</p>
+      </div>
+      <ol class="home-steps">
+        <li><h3>Find the report</h3><p>Search items after staff confirm they are in custody.</p></li>
+        <li><h3>Send a claim</h3><p>Share identifying details privately so staff can review your claim.</p></li>
+        <li><h3>Show proof in person</h3><p>Bring ownership evidence to the Security Office to collect your item.</p></li>
+      </ol>
+    </section>
+
+    <section class="home-support" aria-labelledby="tracking-title">
+      <div>
+        <h2 id="tracking-title">Already filed a report?</h2>
+        <p>Track your reports, claims and university review requests in your dashboard.</p>
+      </div>
+      <a class="button secondary" href="dashboard.html">Open student dashboard</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

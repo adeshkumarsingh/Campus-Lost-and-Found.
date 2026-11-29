@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Claim form for a found item in Security Office custody.">
+  <title>Submit an ownership claim | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/campus-reports.js?v=six-digit-report-id-1" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="index.html">Home</a></li><li><a href="search.html">Search items</a></li><li><a href="report-lost.html">Report lost</a></li><li><a href="report-found.html">Report found</a></li><li><a href="lost-listings.html">Lost Listings</a></li><li><a href="cctv-review.html">CCTV Review</a></li></ul>
+      </nav>
+      <div class="account-actions">
+        <a class="sign-in" href="login.html">Sign In</a>
+        <a class="sign-up" href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+
+    <header class="page-intro">
+  <p class="eyebrow">Item recovery</p>
+  <h1>Submit an ownership claim</h1>
+  <p class="lede">Tell the Security Office why you believe the item belongs to you. Bring proof to the office for in-person verification.</p>
+</header>
+    <div class="panel narrow">
+      <p class="notice">This form will accept submissions once accounts and storage are connected. Use sample details in this preview.</p>
+      <form aria-label="Ownership claim" method="post">
+        <div class="field"><label for="item-reference">Found Report ID (required)</label><input id="item-reference" name="item-reference" type="text" required maxlength="40" autocomplete="off" aria-describedby="item-reference-help"><small id="item-reference-help" class="hint">Use the six-digit Found Report ID from <a href="search.html#results">found listings</a>, or select Claim this item there to fill it automatically.</small></div>
+        <div class="field" id="linked-loss-field" hidden>
+          <label for="linked-loss">Link one of your lost reports (optional)</label>
+          <select id="linked-loss" name="linked-loss" disabled aria-describedby="linked-loss-help">
+            <option value="">Continue without linking a report</option>
+          </select>
+          <p class="hint" id="linked-loss-help">The linked lost report will be marked Recovered after the Security Office records the handover.</p>
+        </div>
+        <div class="field"><label for="ownership-proof">What shows that the item is yours? (required)</label><textarea id="ownership-proof" name="ownership-proof" rows="4" required maxlength="1000" aria-describedby="proof-help"></textarea></div>
+        <p class="hint" id="proof-help">Describe a distinguishing feature or the evidence you can show in person, such as a receipt or older photo.</p>
+        <p class="notice" id="claim-feedback" role="status" tabindex="-1" hidden></p>
+        <button class="button primary" type="submit" disabled>Submit claim for staff review</button>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

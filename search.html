@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filter found item reports by keyword, category, date or location.">
+  <title>Search found items | CampusFind</title>
+  <link rel="stylesheet" href="styles/layout.css?v=listing-caption-1">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="scripts/supabase-config.js" defer></script>
+  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/campus-reports.js?v=six-digit-report-id-1" defer></script>
+  <script src="scripts/profile-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="index.html">Home</a></li><li><a href="search.html" aria-current="page">Search items</a></li><li><a href="report-lost.html">Report lost</a></li><li><a href="report-found.html">Report found</a></li><li><a href="lost-listings.html">Lost Listings</a></li><li><a href="cctv-review.html">CCTV Review</a></li></ul>
+      </nav>
+      <div class="account-actions">
+        <a class="sign-in" href="login.html">Sign In</a>
+        <a class="sign-up" href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+
+    <header class="page-intro">
+  <p class="eyebrow">Items in custody</p>
+  <h1>Search found items</h1>
+  <p class="lede">Look for items deposited at the campus Security Office.</p>
+</header>
+    <section class="panel" aria-labelledby="filters">
+      <h2 id="filters">Search filters</h2>
+      <form aria-labelledby="filters" method="get">
+        <div class="fields">
+          <div class="field"><label for="keyword">Item name or keyword</label><input id="keyword" name="keyword" type="search"></div>
+          <div class="field"><label for="search-category">Category</label><select id="search-category" name="category"><option value="">All categories</option><option>Electronics</option><option>Documents</option><option>ID cards</option><option>Bags</option><option>Books</option><option>Accessories</option><option>Clothing</option><option>Keys</option><option>Other</option></select></div>
+          <div class="field"><label for="search-location">Found location</label><input id="search-location" name="search-location" type="text"></div>
+          <div class="field"><label for="found-date">Found on or after</label><input id="found-date" name="found-date" type="date"></div>
+        </div>
+        <button class="button primary" type="submit" disabled>Search</button>
+      </form>
+    </section>
+    <section class="section" aria-labelledby="results"><h2 id="results">Results</h2><p class="notice">Results will appear here after CampusFind is connected to the campus item database.</p><a class="button secondary" href="report-lost.html">Report a lost item</a></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>CampusFind</a><p>Find It. Return It. Earn Respect.</p></div>
+      <nav aria-label="Footer navigation">
+        <ul><li><a href="index.html#handover">How collection works</a></li><li><a href="dashboard.html">Student dashboard</a></li><li><a href="staff.html">Security Office</a></li></ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
