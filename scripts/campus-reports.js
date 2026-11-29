@@ -774,6 +774,20 @@
     let active = false;
     let recorder = null;
     const history = [];
+    function voiceError(reason) {
+      const messages = {
+        "not-allowed": "Microphone access is blocked. Allow Microphone for this site in your browser settings, then retry.",
+        "service-not-allowed": "This browser blocked its speech recognition service. Try the live site in Chrome or Edge.",
+        "audio-capture": "Microphone unavailable. Check your input device in Windows Settings → System → Sound.",
+        "network": "The browser could not reach its speech recognition service.",
+        "language-not-supported": "The browser does not support speech recognition in the selected language. Choose another voice language or use device dictation.",
+        "no-speech": "No speech was detected. Check the microphone input level and speak after Listening appears.",
+        "SecurityError": "Microphone access is blocked by the browser. Check this site's microphone permission.",
+      };
+      feedback.textContent = (messages[reason] || "Speech recognition could not start (" + reason + ").") +
+        " On Windows, you can also press Win + H to dictate into the description.";
+      input.focus();
+    }
     function endConversation() {
       if (!active) return;
       active = false;
@@ -795,7 +809,7 @@
       recognition.onerror = event => {
         if (token !== session) return;
         endConversation();
-        feedback.textContent = event.error === "not-allowed" ? "Allow microphone access to start voice conversation." : "Voice input stopped. Tap Start voice conversation to retry.";
+        voiceError(event.error);
       };
       recognition.onend = async () => {
         if (session !== token) return;
@@ -823,7 +837,7 @@
           feedback.textContent = "Voice conversation is unavailable. Check the deployed campus-agent version and try again.";
         }
       };
-      try { recognition.start(); } catch { endConversation(); feedback.textContent = "Microphone unavailable."; }
+      try { recognition.start(); } catch (error) { endConversation(); voiceError(error.name); }
     }
     live.onclick = () => {
       if (active) { endConversation(); feedback.textContent = "Conversation ended."; return; }
@@ -851,7 +865,7 @@
         };
         recognition.onerror = (event) => {
           if (!panel.open || event.error === "aborted") return;
-          feedback.textContent = event.error === "not-allowed" ? "Allow microphone access in your browser, or type below." : "Voice input could not hear you. Try again or type below.";
+          voiceError(event.error);
         };
         recognition.onend = () => {
           listening = null;
@@ -866,7 +880,7 @@
           mic.textContent = "Stop listening";
           action.disabled = true;
           feedback.textContent = "Listening…";
-        } catch { feedback.textContent = "Microphone unavailable. You can type your description."; }
+        } catch (error) { voiceError(error.name); }
       };
     } else {
       voiceControls.append(node("small", "Voice input is unavailable in this browser. You can type your description."));
