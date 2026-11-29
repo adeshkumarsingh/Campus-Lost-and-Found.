@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles/layout.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="scripts/supabase-config.js" defer></script>
-  <script src="scripts/workflow.js" defer></script>
+  <script src="scripts/workflow.js?v=live-login" defer></script>
   <script src="scripts/campus-reports.js?v=six-digit-report-id-1" defer></script>
   <script src="scripts/profile-menu.js" defer></script>
 </head>
@@ -34,7 +34,7 @@
   <p class="lede">Tell the Security Office why you believe the item belongs to you. Bring proof to the office for in-person verification.</p>
 </header>
     <div class="panel narrow">
-      <p class="notice">This form will accept submissions once accounts and storage are connected. Use sample details in this preview.</p>
+      <p class="notice">Sign in with your campus account to submit this form.</p>
       <form aria-label="Ownership claim" method="post">
         <div class="field"><label for="item-reference">Found Report ID (required)</label><input id="item-reference" name="item-reference" type="text" required maxlength="40" autocomplete="off" aria-describedby="item-reference-help"><small id="item-reference-help" class="hint">Use the six-digit Found Report ID from <a href="search.html#results">found listings</a>, or select Claim this item there to fill it automatically.</small></div>
         <div class="field" id="linked-loss-field" hidden>
