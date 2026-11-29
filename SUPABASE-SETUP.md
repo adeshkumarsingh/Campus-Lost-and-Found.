@@ -1,40 +1,81 @@
 # CampusFind account setup
 
-This setup enables live accounts. University-scoped reports and claims require the campus report migration below. CCTV and rewards are separate workflows.
+This guide is for a **fresh Supabase project**. Follow the migration order below before testing signup or login. Do not expose the Supabase service-role key in browser code or commit it to Git.
 
-1. In the CampusFind Supabase project, open SQL Editor and run the complete migration in `supabase/migrations/202611290001_campus_accounts.sql`.
-2. For the local test, set the Authentication URL configuration to allow `http://127.0.0.1:8000/login.html` as a redirect URL. Keep email confirmation enabled. Use a permitted project test email or configure SMTP before testing with other addresses.
-3. For mobile and registration-number sign-in, deploy `supabase/functions/student-login/index.ts` as `student-login` with JWT verification disabled, as defined in `supabase/config.toml`. It is a public password sign-in endpoint and uses Supabase Auth to verify the password. The service key stays in the Edge Function environment. Configure appropriate limits for public launch.
-4. Create or invite staff through Supabase Authentication. In SQL Editor, assign the official role to the intended verified account. Replace the example email and choose `main_admin` or `security_official`.
+## 1. Apply database migrations in order
+
+Open the Supabase project → SQL Editor and run each migration file from the repository in this order:
+
+1. `202611290001_campus_accounts.sql`
+2. `202611290002_university_email.sql`
+3. `202611290003_campus_report_scope.sql`
+4. `202611290004_lpu_campus.sql` (only if configuring the LPU campus)
+5. `202611290005_edit_profile_mobile.sql`
+6. `202611290006_report_date_limit.sql`
+7. **Skip migration 007 on a fresh setup.** Migration 008 replaces its older form-based contact flow.
+8. `202611290008_dashboard_found_item_contact.sql`
+9. `202611290009_security_official_regular_email.sql`
+10. `202611290010_security_report_overview.sql`
+11. `202611290011_live_reviews_and_notifications.sql`
+12. `202611290012_finder_rewards.sql`
+13. `202611290013_campus_admin_controls.sql`
+14. `202611290014_private_callback_details.sql`
+15. `202611290015_two_staff_roles.sql`
+16. `202611290016_security_cctv_reviews.sql`
+17. `202611290017_linked_lost_report_recovery.sql`
+18. `202611290018_report_followup_fixes.sql`
+19. `202611290019_paginated_campus_search.sql`
+20. `202611290020_manual_cctv_review.sql`
+21. `202611290021_found_listing_photos.sql`
+22. `202611290022_six_digit_report_ids.sql`
+23. `202611290023_staff_report_numbers.sql`
+
+Run migrations in order and stop if any migration reports an error; do not continue with later migrations until it is resolved. If a migration was already applied, do not blindly rerun it—check the project's migration history and the notes below first.
+
+**Important:** Migration 002 creates `campus_email_domains`, which signup checks. Therefore both migrations 001 and 002 must be applied before testing student signup.
+
+For the established live LPU project, use the dedicated release instructions under **Existing live CampusFind project** near the end of this guide instead of replaying the fresh-project sequence.
+
+## 2. Configure university email domains
+
+Migration 002 seeds the example domain `name.university.in`. Replace or supplement it with the exact domain(s) approved by your university before signup. Example:
 
 ```sql
-update public.campus_profiles as p
-set role = 'main_admin'
-from auth.users as u
-where u.id = p.user_id
-  and lower(u.email) = lower('staff@example.invalid')
-  and u.email_confirmed_at is not null
-returning p.role;
-```
-
-5. Run `python -m http.server 8000 --bind 127.0.0.1` from the project folder. Open `http://127.0.0.1:8000/signup.html` to test student signup, then use `login.html` and `admin-login.html` to check the two account types.
-
-Public signup always creates a student profile. Database policies allow accounts to read only their own profile. Students enter mobile and registration details during signup. Email confirmation does not independently verify the mobile number or institution enrollment.
-
-## University email requirement
-
-Run the migration in `supabase/migrations/202611290002_university_email.sql` after the accounts migration. The migration adds the exact domain `name.university.in`. If you ran the earlier version with `university.in`, update only those two allowlist entries in SQL Editor.
-
-```sql
-begin;
 insert into public.campus_email_domains (domain)
-values ('name.university.in')
+values ('your-university-domain.edu')
 on conflict (domain) do nothing;
-delete from public.campus_email_domains where domain = 'university.in';
-commit;
 ```
 
-Student accounts need a confirmed address on the configured university list. Staff can use regular email with the appropriate assigned role. Migration 009 enables regular email for Security Officers.
+Use lowercase domain names only. Do not add a broad public email provider domain.
+
+## 3. Configure authentication URLs
+
+In Supabase Authentication → URL Configuration, add these local redirect URLs:
+
+- `http://127.0.0.1:8000/login.html`
+- `http://127.0.0.1:8000/reset-password.html`
+
+Keep email confirmation enabled. Use an allowed project test email or configure SMTP before testing other addresses.
+
+## 4. Deploy the student login Edge Function
+
+For mobile and registration-number sign-in, deploy `supabase/functions/student-login/index.ts` as `student-login` with JWT verification disabled, as defined in `supabase/config.toml`. It is a public password sign-in endpoint and uses Supabase Auth to verify the password. The service key must remain in the Edge Function environment. Configure rate limits and abuse protection before public launch.
+
+## 5. Create official staff accounts
+
+Create or invite staff through Supabase Authentication, confirm their email, then assign the appropriate role and campus using the SQL examples later in this guide. Replace all example email addresses and campus slugs before running those statements. Never grant a student account an official role.
+
+## 6. Run and test locally
+
+From the project folder, run:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/signup.html` only after migrations 001 and 002 are installed and the approved university domain is configured. Then test student signup/login and the separate official login using the acceptance checklist below.
+
+Public signup always creates a student profile. Database policies allow accounts to read only their own profile. Students enter mobile and registration details during signup. Email confirmation does not independently verify the mobile number or institutional enrollment.
 
 ## University-scoped listings, reports and claims
 
