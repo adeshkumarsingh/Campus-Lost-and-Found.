@@ -4,7 +4,7 @@
 
 **Find It. Return It. Earn Respect.**
 
-CampusFind is a smart, campus-focused Lost & Found platform proposed for **TECH4SOCIETY 2026 – Round 1 (ED-05)**. It aims to make reporting, finding, verifying, and returning lost belongings easier, safer, and more transparent for students and university staff.
+CampusFind is a smart, campus-focused Lost & Found platform . It aims to make reporting, finding, verifying, and returning lost belongings easier, safer, and more transparent for students and university staff.
 
 The central idea is simple: when someone loses an item, they should be able to report it quickly and find a possible match. When someone finds an item, CampusFind should make returning it secure, convenient, and rewarding.
 
