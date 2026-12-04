@@ -816,6 +816,17 @@
         recorder = null;
         if (!spoken) { endConversation(); feedback.textContent = "No speech heard."; return; }
         input.value = spoken;
+        const lostIntent = !search && /\b(lost|missing|misplaced|kho|g[ae]ya|g[ae]yi|gum|gumshuda|khoya|kho[g]?e)\b/i.test(spoken);
+        if (lostIntent) {
+          const prepared = await prepareDraft(spoken);
+          if (prepared && session === token && synthesis) {
+            const speech = new SpeechSynthesisUtterance("I have prepared your lost item draft. Please review the details and submit it yourself.");
+            speech.lang = language.value;
+            speech.onend = () => listenForTurn(token);
+            synthesis.speak(speech);
+            return;
+          }
+        }
         feedback.textContent = "Thinking…";
         try {
           const { data, error } = await client.functions.invoke("campus-agent", {
@@ -867,11 +878,14 @@
           if (!panel.open || event.error === "aborted") return;
           voiceError(event.error);
         };
-        recognition.onend = () => {
+        recognition.onend = async () => {
           listening = null;
           live.disabled = false;
           mic.textContent = "Use microphone";
           action.disabled = false;
+          if (!search && input.value.trim() && /\b(lost|missing|misplaced|kho|g[ae]ya|g[ae]yi|gum|gumshuda|khoya|kho[g]?e)\b/i.test(input.value)) {
+            await prepareDraft(input.value.trim());
+          }
         };
         try {
           recognition.start();
@@ -902,29 +916,23 @@
     content.append(node("h2", "CampusFind AI assistant"), close, label, input, voiceControls, action, feedback, hear);
     panel.append(launcher, content);
     main.append(panel);
-    action.onclick = async () => {
-      if (!input.value.trim()) { input.focus(); return; }
+    async function prepareDraft(message = input.value.trim()) {
+      if (!message) { input.focus(); return false; }
       action.disabled = true;
       mic.disabled = true;
       live.disabled = true;
       hear.hidden = true;
       synthesis?.cancel();
-      feedback.textContent = "Reading your description…";
+      feedback.textContent = "Preparing your request…";
       try {
-        const { data, error } = await client.functions.invoke("campus-agent", { body: { message: input.value.trim() } });
+        const { data, error } = await client.functions.invoke("campus-agent", { body: { message } });
         if (error || !data) {
           const status = error?.context?.status;
-          feedback.textContent = ({
-            401: "AI sign-in check failed (401). Sign in again and retry.",
-            403: "AI campus access check failed (403).",
-            404: "The campus-agent function could not be found (404).",
-            429: "Gemini quota reached (429). Please try again later.",
-            503: "The AI service could not complete the request (503).",
-          })[status] || "Could not reach the AI function. Check your connection and retry.";
-          return;
+          feedback.textContent = ({ 401: "AI sign-in check failed (401). Sign in again and retry.", 403: "AI campus access check failed (403).", 404: "The campus-agent function could not be found (404).", 429: "Gemini quota reached (429). Please try again later.", 503: "The AI service could not complete the request (503)." })[status] || "Could not reach the AI function. Check your connection and retry.";
+          return false;
         }
         if (search) {
-          if (!data.keyword) { feedback.textContent = "Please include the item name."; return; }
+          if (!data.keyword) { feedback.textContent = "Please include the item name."; return false; }
           form.reset();
           form.elements.keyword.value = data.keyword;
           form.requestSubmit();
@@ -934,11 +942,20 @@
             const control = form.elements[field];
             if (!control.value && data[key]) control.value = data[key].slice(0, control.maxLength);
           }
-          feedback.textContent = "Review the details below and complete the required fields.";
+          feedback.textContent = "Draft prepared. Review the details, add the required photo/date, and submit the report yourself.";
         }
-      } catch { feedback.textContent = "AI is unavailable. You can continue with the form below."; }
-      finally { action.disabled = false; mic.disabled = false; live.disabled = false; hear.hidden = !synthesis; }
-    };
+        return true;
+      } catch {
+        feedback.textContent = "AI is unavailable. You can continue with the form below.";
+        return false;
+      } finally {
+        action.disabled = false;
+        mic.disabled = false;
+        live.disabled = false;
+        hear.hidden = !synthesis;
+      }
+    }
+    action.onclick = () => prepareDraft();
   }
 
   async function start() {
